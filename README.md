@@ -1,26 +1,33 @@
 # rl-cuas
 
-A Python project for simulating counter-drone swarm scenarios and comparing decision policies. It includes a Gymnasium environment, rule-based and learned policies, and tools for training and evaluation.
+`rl-cuas` 是一个面向反无人机集群场景的 Python 仿真项目。它基于 Gymnasium 构建仿真环境，用于在统一的环境接口下比较随机策略、规则策略和深度强化学习策略。
 
-## Development setup
+## 仿真、训练与评估
 
-The development workflow uses Python 3.12 or newer on Linux. Install [uv](https://github.com/astral-sh/uv), then run the following from the repository root.
+- **仿真** 支持场景渲染，可查看每轮仿真中的状态变化。
+- **训练** 使用 Stable-Baselines3 和 sb3-contrib，包含 PPO 与 MaskablePPO 两种训练实现，并记录 TensorBoard 日志。
+- **评估** 提供单策略评估和多策略对比。已有训练曲线和评估图表见 [`results/img/`](results/img/)，训练日志见 [`results/tb/`](results/tb/)。
+
+## 开发环境
+
+项目的开发环境为 Linux 和 Python 3.12 或更高版本。安装 [uv](https://github.com/astral-sh/uv) 后，在仓库根目录同步依赖。
 
 ```sh
 uv sync
 ```
 
-## Repository layout
+## 仓库结构
 
-- [`src/rl_cuas/environment/`](src/rl_cuas/environment/) contains the simulation environment and renderer.
-- [`src/rl_cuas/control_policies/`](src/rl_cuas/control_policies/) contains the available policies.
-- [`src/rl_cuas/train/`](src/rl_cuas/train/) contains model training and logging.
-- [`src/rl_cuas/evaluation/`](src/rl_cuas/evaluation/) contains evaluation and reporting.
-- [`src/rl_cuas/cli.py`](src/rl_cuas/cli.py) defines the `rl-cuas-cli` entry point.
-- [`examples/`](examples/) contains example configuration and plotting scripts.
-- [`tests/`](tests/) contains policy tests.
-- [`results/`](results/) contains archived experiment figures and logs.
+| 路径 | 内容 |
+| --- | --- |
+| [`src/rl_cuas/environment/`](src/rl_cuas/environment/) | Gymnasium 仿真环境与渲染 |
+| [`src/rl_cuas/control_policies/`](src/rl_cuas/control_policies/) | 随机策略、规则策略与强化学习策略 |
+| [`src/rl_cuas/train/`](src/rl_cuas/train/) | 训练流程、策略网络与日志 |
+| [`src/rl_cuas/evaluation/`](src/rl_cuas/evaluation/) | 策略评估与对比绘图 |
+| [`src/rl_cuas/cli.py`](src/rl_cuas/cli.py) | `rl-cuas-cli` 命令行入口 |
+| [`examples/`](examples/) | 示例配置与绘图脚本 |
+| [`tests/`](tests/) | 策略测试 |
 
-## License
+## 开源许可
 
-See [LICENSE](LICENSE).
+本项目采用 MIT 许可证，详见 [LICENSE](LICENSE)。
