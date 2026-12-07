@@ -6,13 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "rl-cuas"
 version = "0.1.0"
 keywords = ["reinforcement-learning", "decision-support-systems", "intelligent-control", "drone-swarm-defense", "simulation-based-evaluation", "critical-infrastructure-protection"]
-maintainers = [
-  { name="Weisiren-liu", email="weisiren_liu@outlook.com" },
-]
-authors = [
-  { name="Weisiren-liu", email="weisiren_liu@outlook.com" },
-]
-description = "Reinforcement Learning for Decision-Level Interception Prioritization in Drone Swarm Defense"
+description = "Simulation and policy evaluation for counter-drone swarm scenarios"
 readme = { file = "README.md", content-type = "text/markdown"}
 license = { file = "LICENSE" }
 
@@ -59,10 +53,6 @@ docs = [
     "sphinx-autobuild>=2025.8.25",
     "sphinx-autodoc-typehints>=3.2.0",
 ]
-
-[project.urls]
-Homepage = "https://github.com/anonymous/deeprl-counter-uav-swarm/"
-Issues = "https://github.com/anonymous/deeprl-counter-uav-swarm/issues"
 
 [tool.setuptools]
 include-package-data = true
